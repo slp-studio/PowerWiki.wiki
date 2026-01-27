@@ -1,4 +1,4 @@
-# Welcome to the -PowerShell-Code wiki!
+# Welcome to the PowerWiki!
 
 The PowerShell Code Wiki is a wiki community where users share PowerShell scripts.
 
