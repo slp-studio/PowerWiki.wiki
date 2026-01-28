@@ -1,5 +1,7 @@
 # WSL2 + Ubuntu Installation Guide (Windows 10 Only)
 
+<img width="45" height="44" alt="WSL logo" src="https://github.com/user-attachments/assets/a1a8eac6-a93e-4234-81b1-32688617f059" />
+
 Installing WSL2 on Windows 10 allows you to easily run real Linux (Ubuntu) within Windows. It's perfect for development, bash scripts, Docker testing, and more. As of 2026, the simplest method is a single-line command.
 
 ## Required Checkpoints First, you need Windows 10 version 2004 (Build 19041) or later. Press Win + R and type winver to check.
