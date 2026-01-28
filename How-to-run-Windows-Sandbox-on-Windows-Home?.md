@@ -3,6 +3,8 @@
 ## Caution!
 The method for forcing Windows Sandbox to run may not be accurate and may contain malware.
 
+<img width="640" height="400" alt="image" src="https://github.com/user-attachments/assets/f6065f51-6a35-4d3c-b0e9-cd346c1f2e20" />
+
 * Windows Sandbox is a program that runs another Windows instance within Windows and executes suspicious or questionable exe files.
 
 ## Basic Setup
