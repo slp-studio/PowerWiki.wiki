@@ -1,6 +1,6 @@
 # Welcome to the PowerWiki!
 
-here is Window Wiki!
+This is the official wiki.
 
 (this is a Windows guide wiki, primarily sharing PowerShell guides.)
 
