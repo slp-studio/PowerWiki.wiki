@@ -1,4 +1,4 @@
-# How to run Windows Sandbox on Windows Home.
+# How to run Windows Sandbox on Windows Home?
 
 ## Caution!
 The method for forcing Windows Sandbox to run may not be accurate and may contain malware.
