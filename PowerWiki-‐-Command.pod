@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>POWERSHELL RAW REFERENCE</title>
+  <style>
+    body {
+      background: #0a0a0a;
+      color: #d0d0d0;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 20px;
+      line-height: 1.45;
+    }
+    header {
+      border-bottom: 2px solid #444;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.3em;
+      color: #eee;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    #search {
+      width: 100%;
+      max-width: 500px;
+      background: #111;
+      color: #ccc;
+      border: 2px solid #555;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1.1em;
+      margin: 20px auto;
+      display: block;
+      box-sizing: border-box;
+    }
+    details {
+      margin: 16px 0;
+      background: #0f0f0f;
+      border: 1px solid #333;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.3em;
+      color: #bbb;
+      padding: 10px 12px;
+      background: #181818;
+      user-select: none;
+    }
+    summary:hover {
+      background: #222;
+      color: #ddd;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0;
+      font-size: 0.98em;
+    }
+    th, td {
+      border: 1px solid #444;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1a1a1a;
+      color: #ccc;
+      font-weight: normal;
+    }
+    .cmd-table td:first-child {
+      color: #8cc;
+      font-weight: bold;
+    }
+    .warn {
+      color: #e44;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #555;
+      font-size: 0.9em;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SL+ STUDIO<br>POWER WIKI</h1>
+  <div style="color:#666; font-size:0.9em;">angular edition • 2026</div>
+  <input type="search" id="search" placeholder="search anything (get-process, json, cred, pipeline...)">
+</header>
+
+<main>
+
+<details open>
+  <summary>0. Most Used Commands</summary>
+  <table>
+    <tr><th>Command</th><th>Aliases</th><th>Purpose</th></tr>
+    <tr><td>Get-Help</td><td>help</td><td>show help / examples</td></tr>
+    <tr><td>Get-Command</td><td>gcm</td><td>find commands</td></tr>
+    <tr><td>Get-Process</td><td>ps</td><td>list processes</td></tr>
+    <tr><td>Get-Service</td><td>gsv</td><td>list services</td></tr>
+    <tr><td>Get-ChildItem</td><td>ls, dir</td><td>list files/folders</td></tr>
+    <tr><td>Where-Object</td><td>?, where</td><td>filter objects</td></tr>
+    <tr><td>Select-Object</td><td>select, sls</td><td>pick properties / first/last</td></tr>
+    <tr><td>Sort-Object</td><td>sort</td><td>sort results</td></tr>
+    <tr><td>ForEach-Object</td><td>%, foreach</td><td>loop over items</td></tr>
+    <tr><td>Format-Table</td><td>ft</td><td>nice table output</td></tr>
+    <tr><td>ConvertTo-Json</td><td>—</td><td>object → JSON</td></tr>
+    <tr><td>ConvertFrom-Json</td><td>—</td><td>JSON → object</td></tr>
+  </table>
+</details>
+
+<details>
+  <summary>1. Files & Folders Basics</summary>
+  <table>
+    <tr><th>Command</th><th>Aliases</th><th>Purpose</th></tr>
+    <tr><td>Get-Location</td><td>pwd</td><td>current path</td></tr>
+    <tr><td>Set-Location</td><td>cd, chdir</td><td>change dir</td></tr>
+    <tr><td>Get-ChildItem</td><td>ls, dir</td><td>list items</td></tr>
+    <tr><td>New-Item -Type File</td><td>ni</td><td>create file</td></tr>
+    <tr><td>New-Item -Type Directory</td><td>mkdir</td><td>create folder</td></tr>
+    <tr><td>Copy-Item</td><td>cp, copy</td><td>copy</td></tr>
+    <tr><td>Move-Item</td><td>mv, move</td><td>move / rename</td></tr>
+    <tr><td>Remove-Item</td><td>rm, del, rmdir</td><td>delete</td></tr>
+  </table>
+</details>
+
+<details>
+  <summary>2. Pipeline & Filtering Patterns</summary>
+  <table>
+    <tr><th>Pattern</th><th>Example</th><th>What it does</th></tr>
+    <tr><td>Filter + Sort + Top</td><td>Get-Process | ? CPU -gt 50 | sort CPU -Desc | select -First 5</td><td>heavy processes</td></tr>
+    <tr><td>Group & count</td><td>Get-Service | group Status | sort Count -Desc</td><td>service status summary</td></tr>
+    <tr><td>Quick ForEach</td><td>Get-ChildItem *.txt | % { $_.Name.ToUpper() }</td><td>transform each item</td></tr>
+    <tr><td>Measure stats</td><td>Get-ChildItem | measure Length -Sum -Average</td><td>file size stats</td></tr>
+    <tr><td>Select properties</td><td>Get-Process | select Name,Id,CPU,WorkingSet64</td><td>custom columns</td></tr>
+  </table>
+</details>
+
+<details>
+  <summary>3. Variables & Control Flow</summary>
+  <table>
+    <tr><th>Type / Construct</th><th>Example</th><th>Notes</th></tr>
+    <tr><td>Variable</td><td>$name = "test"</td><td>—</td></tr>
+    <tr><td>Array</td><td>$arr = @(1..10, "a")</td><td>@() for explicit array</td></tr>
+    <tr><td>Hashtable</td><td>$h = @{k1=10; k2="val"}</td><td>fast lookup</td></tr>
+    <tr><td>Range</td><td>1..100</td><td>very common</td></tr>
+    <tr><td>If / ElseIf</td><td>if($x -gt 10){"big"} elseif($x -lt 0){"small"} else{"ok"}</td><td>—</td></tr>
+    <tr><td>ForEach</td><td>foreach($i in 1..20){ $i*2 }</td><td>or use % in pipeline</td></tr>
+    <tr><td>Switch</td><td>switch($code){ 200{"OK"} 404{"Not Found"} default{"?"} }</td><td>can use -Regex too</td></tr>
+  </table>
+</details>
+
+<details>
+  <summary>4. Execution & Remoting</summary>
+  <table>
+    <tr><th>Command / Action</th><th>Example</th><th>Notes</th></tr>
+    <tr><td>Get-ExecutionPolicy</td><td>Get-ExecutionPolicy</td><td>check current policy</td></tr>
+    <tr><td>Set-ExecutionPolicy</td><td>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</td><td>most common safe choice</td></tr>
+    <tr><td>Invoke-Command</td><td>Invoke-Command -ComputerName srv01 { whoami }</td><td>run on remote</td></tr>
+    <tr><td>Enter-PSSession</td><td>Enter-PSSession pc-05</td><td>interactive remote shell</td></tr>
+    <tr><td>Get-Credential</td><td>$cred = Get-Credential</td><td>secure credential prompt</td></tr>
+  </table>
+  <p class="warn" style="padding:10px 12px;">Avoid Unrestricted on shared / production machines</p>
+</details>
+
+<details>
+  <summary>5. One-liner Utilities</summary>
+  <table>
+    <tr><th>Task</th><th>One-liner</th></tr>
+    <tr><td>Search in log</td><td>Get-Content app.log | Select-String error -CaseSensitive</td></tr>
+    <tr><td>Current date formatted</td><td>Get-Date -Format "yyyy-MM-dd HH:mm:ss"</td></tr>
+    <tr><td>Random numbers</td><td>1..100 | Get-Random -Count 6</td></tr>
+    <tr><td>Zip files</td><td>Compress-Archive *.csv -DestinationPath data.zip</td></tr>
+    <tr><td>Split PATH</td><td>$env:PATH -split ';'</td></tr>
+    <tr><td>Append to log</td><td>"$(Get-Date) Started" | Out-File -FilePath log.txt -Append</td></tr>
+  </table>
+</details>
+
+</main>
+
+<footer>
+  Minimal raw reference only.<br>
+  Full docs → https://learn.microsoft.com/powershell/<br>
+  PowerShell 7+ preferred in 2026
+</footer>
+
+<script>
+  document.getElementById('search').oninput = function(e) {
+    let q = e.target.value.toLowerCase().trim();
+    if (!q) {
+      document.querySelectorAll('details').forEach(d => d.hidden = false);
+      return;
+    }
+    document.querySelectorAll('details').forEach(d => {
+      d.hidden = !d.textContent.toLowerCase().includes(q);
+    });
+  };
+</script>
+
+</body>
+</html>
