@@ -1,8 +1,8 @@
 # Welcome to the PowerWiki!
 
-The PowerShell Code Wiki is a wiki community where users share PowerShell scripts.
+here is Window Wiki!
 
-(This is a Windows guide wiki, primarily sharing PowerShell guides.)
+(this is a Windows guide wiki, primarily sharing PowerShell guides.)
 
 <br>
 
