@@ -6,7 +6,13 @@ Installing WSL2 on Windows 10 allows you to easily run real Linux (Ubuntu) withi
 
 ## Required Checkpoints First, you need Windows 10 version 2004 (Build 19041) or later. Press Win + R and type winver to check.
 
-Virtualization must be enabled. Open Task Manager (Ctrl + Shift + Esc) → Performance tab → CPU → "Virtualization: Enabled." If not, go into your BIOS (press Delete or F2 repeatedly) and enable Intel VT-x or AMD-V, then reboot.
+Virtualization must be enabled. Open Task Manager (Ctrl + Shift + Esc) → Performance tab → CPU → "Virtualization: Enabled." If not, do the following:
+
+## Caution!
+
+* This is a very sensitive operation that touches your system's hardware.
+
+Enable Intel VT-x or AMD-V in the BIOS settings (press the Delete key or F2 key repeatedly) and then reboot.
 
 ## Easiest Installation Method (One-click)
 Open PowerShell with administrator privileges (search for PowerShell in the Start menu → right-click → Run as administrator).
