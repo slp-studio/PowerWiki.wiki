@@ -2,7 +2,7 @@
 
 The PowerShell Code Wiki is a wiki community where users share PowerShell scripts.
 
-(Sharing html, js, css, python and other language codes other than ps1 is not restricted, but please refrain from doing so.)
+(This is a Windows guide wiki, primarily sharing PowerShell guides.)
 
 <br>
 
