@@ -94,7 +94,7 @@
 
 <header>
   <h1>SL+ STUDIO<br>POWER WIKI</h1>
-  <div style="color:#666; font-size:0.9em;">angular edition • 2026</div>
+  <div style="color:#666; font-size:0.9em;"></div>
   <input type="search" id="search" placeholder="search anything (get-process, json, cred, pipeline...)">
 </header>
 
@@ -189,9 +189,7 @@
 </main>
 
 <footer>
-  Minimal raw reference only.<br>
-  Full docs → https://learn.microsoft.com/powershell/<br>
-  PowerShell 7+ preferred in 2026
+ 
 </footer>
 
 <script>
