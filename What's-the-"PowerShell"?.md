@@ -2,9 +2,9 @@
 
 <img width="256" height="256" alt="PowerShell_5 0_icon" src="https://github.com/user-attachments/assets/7b53537b-cdd4-4eda-b339-498d8e2a4b8d" />
 
-Windows PowerShell is a command-line interpreter developed by Microsoft that features a CLI shell and scripting language. It is available for Windows XP and later, and is installed by default starting with Windows 7.
+Windows PowerShell is a command-line interpreter developed by Microsoft that provides a CLI shell and scripting language. It is available for Windows XP and later, and is installed by default starting with Windows 7.
 
-PowerShell was based on the .NET Framework up to version 5.1, but changed to .NET Core starting with version 6. From then on, it can be installed and used not only on Windows, but also on Linux and macOS. PowerShell up to version 5.1 is called Windows PowerShell, and PowerShell from version 6 onwards is called PowerShell Core. From version 7 onwards, it is simply called PowerShell. It appears that the "Core" was removed after .NET Core and .NET Framework were merged into .NET.
+PowerShell was based on the .NET Framework until version 5.1, but changed to .NET Core starting with version 6. Since then, it has been available not only on Windows but also on Linux and macOS. PowerShell up to version 5.1 is called Windows PowerShell, and from version 6 onward, it is called PowerShell Core. From version 7 onward, it is simply called PowerShell. PowerShell scripts have a .ps1 extension and are a surprisingly easy language.
 
 ## Basic commands
 
