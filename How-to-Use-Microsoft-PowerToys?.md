@@ -1,4 +1,4 @@
-# How to Use Microsoft PowerToys
+# How to Use Microsoft PowerToys?
 
 Microsoft PowerToys is an open-source program that fills the gaps in Windows' basic functionality with a single exe file.
 
