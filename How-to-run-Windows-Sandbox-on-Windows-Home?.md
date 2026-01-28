@@ -2,6 +2,9 @@
 
 ## Caution!
 The method for forcing Windows Sandbox to run may not be accurate and may contain malware.
+* This script modifies system packages which may cause system instability.
+* Use at your own risk.
+* Since this is not an official technology, we don't know what impact it will have on your system.
 
 <img width="640" height="400" alt="image" src="https://github.com/user-attachments/assets/f6065f51-6a35-4d3c-b0e9-cd346c1f2e20" />
 
