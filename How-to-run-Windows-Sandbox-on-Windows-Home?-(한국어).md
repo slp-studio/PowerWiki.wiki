@@ -40,7 +40,8 @@ Windows Sandbox를 강제로 실행하는 이 방법은 정확하지 않을 수 
 
 1. 메모장을 엽니다. 2. 다음 내용을 복사하여 붙여넣으세요.
 
-```@echo off
+```
+@echo off
 pushd "%~dp0"
 dir /b %SystemRoot%\servicing\Packages\*Containers*.mum >sandbox.txt
 for /f %%i in ('findstr /i . sandbox.txt 2^>nul') do dism /online /norestart /add-package:"%SystemRoot%\servicing\Packages\%%i"
