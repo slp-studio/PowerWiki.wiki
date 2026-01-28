@@ -32,13 +32,13 @@ The method for forcing Windows Sandbox to run may not be accurate and may contai
 
 1. Open Notepad. 2. Copy and paste the following:
 
-```@echo off
+```
+@echo off
 pushd "%~dp0"
 dir /b %SystemRoot%\servicing\Packages\*Containers*.mum >sandbox.txt
 for /f %%i in ('findstr /i . sandbox.txt 2^>nul') do dism /online /norestart /add-package:"%SystemRoot%\servicing\Packages\%%i"
 del sandbox.txt
-Dism /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-Dism /online /enable-feature /featurename:Containers-DisposableClientVM /all /norestart
+Dism /online /enable-feature /featurename:Containers-DisposableClientVM /LimitAccess /ALL
 pause
 ```
 
