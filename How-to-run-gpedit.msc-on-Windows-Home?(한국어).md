@@ -8,6 +8,8 @@
 
 * 이에 대한 책임은 사용자에게 있습니다.
 
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/1faeecfc-652d-4f8b-8e7e-c6b29687353b" />
+
 ## 참고
 * 이 방법은 Home 에디션이 Microsoft 배포 이미지의 통합 관리를 사용하기 때문에 Pro 에디션의 기능이 "비활성화"되어 있다는 점을 이용하여 가능합니다.
 
