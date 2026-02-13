@@ -1,12 +1,12 @@
 # Waring!! 
 The PS1 code may contain malware. Do not run it without permission. Even if it's from PowerWiki, don't trust it.
 
-## **Name Semple**
+## **Name Sample**
 
 `$name = Read-Host "What is your name"
 Write-Host "Nice to meet you $name ."`
 
-## **AssemblyName Semple**
+## **AssemblyName Sample**
 
 1. Add-Type -AssemblyName System.Windows.Forms
 2. Add-Type -AssemblyName Microsoft.VisualBasic
